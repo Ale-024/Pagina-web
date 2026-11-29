@@ -1,0 +1,6 @@
+{
+  "name": "Catrachos Bar",
+  "description": "Sitio web oficial de Catrachos Bar en Jesús de Otoro, Intibucá. Catálogo de bebidas, video recorrido del local, galería, horarios y ubicación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

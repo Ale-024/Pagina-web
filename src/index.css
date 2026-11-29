@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --color-brand-bg: #121212;
+  --color-brand-surface: #1A1A1A;
+  --color-brand-elevated: #242424;
+  --color-brand-gold: #D4A359;
+  --color-brand-gold-hover: #E0B470;
+  --color-brand-text: #F3F4F6;
+  --color-brand-muted: #9CA3AF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #121212;
+    color: #F3F4F6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 44s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

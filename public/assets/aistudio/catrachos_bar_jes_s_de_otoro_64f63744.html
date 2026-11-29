@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catrachos Bar | Jesús de Otoro, Intibucá</title>
+    
+    <!-- Tailwind CSS para estilos modernos y responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías modernas y elegantes (Outfit para títulos, Plus Jakarta Sans para lectura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons para iconografía limpia y sobria -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración personalizada de colores y fuentes inspirada en barnextdoor.com y thewerewolf.net -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Paleta sobria: carbón oscuro y tonos cálidos suaves (sin saturación excesiva)
+                        brand: {
+                            bg: '#121212',       // Fondo principal carbón mate
+                            surface: '#1A1A1A',  // Tarjetas y contenedores
+                            elevated: '#242424', // Elementos interactivos y bordes suaves
+                            gold: '#D4A359',     // Acento ámbar/dorado cálido
+                            goldHover: '#E0B470',
+                            text: '#F3F4F6',     // Texto principal claro
+                            muted: '#9CA3AF'     // Texto secundario suave
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ocultar barra de desplazamiento en la cinta de productos manteniendo funcionalidad táctil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animación sutil para la cinta continua de productos destacados */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 32s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text antialiased selection:bg-brand-gold selection:text-brand-bg">
+
+    <!-- =====================================================================
+         1. NAVEGACIÓN SUPERIOR (Orden exacto: Inicio, Galería, Productos)
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-brand-bg/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo / Nombre comercial -->
+                <!-- NOTA PARA EL ESTUDIANTE: Si deseas poner el archivo de logo real, reemplaza el <div> del ícono por <img src="ruta/logo.png" alt="Logo Catrachos Bar" class="h-10 w-auto"> -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-gold/40 flex items-center justify-center text-brand-gold group-hover:border-brand-gold transition-colors">
+                        <i data-lucide="wine" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-wide text-white block leading-none">
+                            CATRACHOS <span class="text-brand-gold">BAR</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-brand-muted">Jesús de Otoro</span>
+                    </div>
+                </a>
+
+                <!-- Menú de navegación Desktop (Orden exacto solicitado) -->
+                <nav class="hidden md:flex items-center gap-8" aria-label="Navegación principal">
+                    <a href="#inicio" class="text-sm font-medium text-white hover:text-brand-gold transition-colors py-2">Inicio</a>
+                    <a href="#galeria" class="text-sm font-medium text-brand-muted hover:text-brand-gold transition-colors py-2">Galería</a>
+                    <a href="#productos" class="text-sm font-medium text-brand-muted hover:text-brand-gold transition-colors py-2">Productos</a>
+                </nav>
+
+                <!-- Botón rápido a ubicación (Desktop) -->
+                <div class="hidden md:flex items-center">
+                    <a href="#ubicacion" class="inline-flex items-center gap-2 text-xs font-medium text-brand-gold border border-brand-gold/30 hover:border-brand-gold hover:bg-brand-gold/10 px-4 py-2.5 rounded-xl transition-all">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span>Cómo llegar</span>
+                    </a>
+                </div>
+
+                <!-- Botón menú móvil -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-brand-muted hover:text-white hover:bg-brand-surface transition-colors" aria-label="Abrir menú">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable Móvil (Mismo orden exacto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brand-elevated">Inicio</a>
+            <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-muted hover:text-white hover:bg-brand-elevated">Galería</a>
+            <a href="#productos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-muted hover:text-white hover:bg-brand-elevated">Productos</a>
+            <a href="#ubicacion" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-brand-gold hover:bg-brand-elevated">Horarios y Ubicación</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. SECCIÓN INICIO (HERO + CINTA DESTACADA DE PRODUCTOS)
+             ===================================================================== -->
+        <section id="inicio" class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden">
+            <!-- Iluminación ambiental muy sutil de fondo -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-gold/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center">
+                    <!-- Etiqueta de ubicación -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-white/10 text-xs text-brand-muted mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                        <span>Jesús de Otoro, Intibucá</span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl text-white tracking-tight mb-6">
+                        Catrachos <span class="text-brand-gold">Bar</span>
+                    </h1>
+
+                    <!-- Descripción breve acordada en la ficha -->
+                    <p class="text-lg sm:text-xl text-brand-muted leading-relaxed mb-9 max-w-2xl mx-auto">
+                        Buena música, el mejor ambiente de fiesta y los mejores precios en Jesús de Otoro.
+                    </p>
+
+                    <!-- Botón principal hacia Productos + info rápida -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#productos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-gold hover:bg-brand-goldHover text-brand-bg font-display font-semibold px-7 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-gold/10">
+                            <span>Ver menú de bebidas</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#ubicacion" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-surface hover:bg-brand-elevated text-white border border-white/10 font-medium px-6 py-3.5 rounded-xl transition-colors">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-gold"></i>
+                            <span>Horarios y ubicación</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DESTACADO AL ENTRAR: Cinta de imágenes/tarjetas de productos principales -->
+                <div class="mt-16 pt-8 border-t border-white/10">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-brand-gold"></i>
+                            <h2 class="font-display text-sm uppercase tracking-wider text-brand-muted font-semibold">
+                                Bebidas destacadas de la casa
+                            </h2>
+                        </div>
+                        <span class="text-xs text-brand-muted hidden sm:inline">Pasa el cursor para pausar</span>
+                    </div>
+
+                    <!-- Contenedor de la cinta visual deslizante -->
+                    <div class="relative overflow-hidden rounded-2xl bg-brand-surface/50 border border-white/5 py-4">
+                        <!-- Degradados laterales para suavizar los bordes -->
+                        <div class="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-brand-bg to-transparent z-10 pointer-events-none"></div>
+                        <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-brand-bg to-transparent z-10 pointer-events-none"></div>
+
+                        <!-- Cinta dinámica generada por JS con los productos principales -->
+                        <div id="featured-strip" class="animate-marquee gap-4 px-4">
+                            <!-- Se llena automáticamente mediante JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. SECCIÓN GALERÍA (Videos de fiestas y fotos del ambiente/productos)
+             ===================================================================== -->
+        <section id="galeria" class="py-16 md:py-24 bg-brand-surface/40 border-y border-white/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado de sección -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold block mb-2">Experiencia y Ambiente</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Galería</h2>
+                    </div>
+                    <p class="text-sm text-brand-muted max-w-md">
+                        Un vistazo a nuestras noches de fiesta, música y las bebidas que disfrutas en Catrachos Bar.
+                    </p>
+                </div>
+
+                <!-- Cuadrícula moderna de galería (Lista para reemplazar por fotos y videos reales) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    
+                    <!-- Espacio 1: Video destacado de fiesta (Ocupa 7 columnas en desktop) -->
+                    <div class="md:col-span-7 group relative rounded-2xl bg-brand-surface border border-white/10 overflow-hidden min-h-[280px] sm:min-h-[340px] flex flex-col justify-between p-6 hover:border-brand-gold/40 transition-all">
+                        <!-- INSTRUCCIÓN PARA REEMPLAZAR POR VIDEO REAL:
+                             Borra este div decorativo y coloca:
+                             <video src="videos/fiesta-catrachos.mp4" controls poster="img/portada-fiesta.jpg" class="absolute inset-0 w-full h-full object-cover"></video> 
+                        -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-elevated via-brand-surface to-brand-bg opacity-90"></div>
+                        
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-bg/80 border border-white/10 text-xs font-medium text-brand-gold">
+                                <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                                Ambiente de Fiesta
+                            </span>
+                            <span class="text-xs text-brand-muted bg-brand-bg/60 px-2.5 py-1 rounded-lg">Espacio para video</span>
+                        </div>
+
+                        <!-- Botón central ilustrativo de reproducción -->
+                        <div class="relative z-10 my-auto flex flex-col items-center text-center py-6">
+                            <button type="button" onclick="mostrarAvisoMultimedia('Video de Ambiente de Fiesta')" class="w-16 h-16 rounded-full bg-brand-gold/15 border border-brand-gold/50 flex items-center justify-center text-brand-gold group-hover:scale-105 group-hover:bg-brand-gold group-hover:text-brand-bg transition-all mb-3" aria-label="Vista previa de video">
+                                <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                            </button>
+                            <p class="text-sm font-medium text-white">Noches en Catrachos Bar</p>
+                            <p class="text-xs text-brand-muted mt-1">Espacio listo para insertar video real de eventos</p>
+                        </div>
+
+                        <div class="relative z-10 flex items-center justify-between text-xs text-brand-muted border-t border-white/10 pt-3">
+                            <span>Música en vivo y DJ</span>
+                            <span>Jesús de Otoro</span>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha con 2 espacios para fotos/videos (Ocupa 5 columnas) -->
+                    <div class="md:col-span-5 flex flex-col gap-6">
+                        
+                        <!-- Espacio 2: Fotografía / Barra y Bebidas -->
+                        <div class="group relative rounded-2xl bg-brand-surface border border-white/10 overflow-hidden flex-1 min-h-[160px] flex flex-col justify-between p-5 hover:border-brand-gold/40 transition-all">
+                            <!-- REEMPLAZO DE FOTO REAL:
+                                 <img src="img/foto-barra.jpg" alt="Barra Catrachos Bar" class="absolute inset-0 w-full h-full object-cover"> 
+                            -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-brand-bg via-brand-surface to-brand-elevated"></div>
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-bg/80 border border-white/10 text-xs font-medium text-white">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-gold"></i>
+                                    Noches en Catrachos Bar
+                                </span>
+                                <span class="text-[11px] text-brand-muted">Foto pendiente</span>
+                            </div>
+                            <div class="relative z-10 mt-6">
+                                <h3 class="font-display font-semibold text-base text-white">Ambiente y convivencia</h3>
+                                <p class="text-xs text-brand-muted mt-0.5">Espacio reservado para fotografía del local</p>
+                            </div>
+                        </div>
+
+                        <!-- Espacio 3: Video / Bebidas frías -->
+                        <div class="group relative rounded-2xl bg-brand-surface border border-white/10 overflow-hidden flex-1 min-h-[160px] flex flex-col justify-between p-5 hover:border-brand-gold/40 transition-all">
+                            <!-- REEMPLAZO DE FOTO/VIDEO REAL:
+                                 <img src="img/foto-bebidas.jpg" alt="Bebidas Catrachos Bar" class="absolute inset-0 w-full h-full object-cover"> 
+                            -->
+                            <div class="absolute inset-0 bg-gradient-to-bl from-brand-bg via-brand-surface to-brand-elevated"></div>
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-bg/80 border border-white/10 text-xs font-medium text-white">
+                                    <i data-lucide="glass-water" class="w-3.5 h-3.5 text-brand-gold"></i>
+                                    Nuestras Bebidas
+                                </span>
+                                <span class="text-[11px] text-brand-muted">Foto / Clip pendiente</span>
+                            </div>
+                            <div class="relative z-10 mt-6">
+                                <h3 class="font-display font-semibold text-base text-white">Cervezas y destilados</h3>
+                                <p class="text-xs text-brand-muted mt-0.5">Espacio reservado para fotos de productos en barra</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. SECCIÓN PRODUCTOS (Catálogo completo de 12 bebidas con filtros)
+             ===================================================================== -->
+        <section id="productos" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado y descripción -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold block mb-2">Catálogo del Bar</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Nuestros Productos</h2>
+                        <p class="text-sm text-brand-muted mt-2 max-w-xl">
+                            Explora nuestra selección de cervezas nacionales e importadas, tequilas, whisky y vodka.
+                        </p>
+                    </div>
+
+                    <!-- Botones de Filtro Interactivo por Categoría -->
+                    <div id="filter-buttons" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar productos por categoría">
+                        <button type="button" data-filter="Todos" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-medium bg-brand-gold text-brand-bg transition-all">
+                            Todos (12)
+                        </button>
+                        <button type="button" data-filter="Cervezas" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-brand-surface text-brand-muted hover:text-white border border-white/10 transition-all">
+                            Cervezas
+                        </button>
+                        <button type="button" data-filter="Tequilas" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-brand-surface text-brand-muted hover:text-white border border-white/10 transition-all">
+                            Tequilas
+                        </button>
+                        <button type="button" data-filter="Whisky" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-brand-surface text-brand-muted hover:text-white border border-white/10 transition-all">
+                            Whisky
+                        </button>
+                        <button type="button" data-filter="Vodka" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-brand-surface text-brand-muted hover:text-white border border-white/10 transition-all">
+                            Vodka
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cuadrícula de Tarjetas de Productos (Renderizada desde el arreglo JS para fácil edición) -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Las 12 tarjetas de productos se inyectan aquí dinámicamente -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. INFORMACIÓN DEL LOCAL, HORARIOS, PAGOS Y MAPA INTERACTIVO
+             ===================================================================== -->
+        <section id="ubicacion" class="py-16 md:py-24 bg-brand-surface/40 border-t border-white/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold block mb-2">Visítanos</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Ubicación y Horarios</h2>
+                </div>
+
+                <!-- Fila superior: Horarios de Atención y Métodos de Pago en 2 columnas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    
+                    <!-- Tarjeta de Horarios de Atención -->
+                    <div class="p-6 rounded-2xl bg-brand-surface border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="font-display font-semibold text-lg text-white mb-3">Horarios de Atención</h3>
+                                <ul class="space-y-2.5 text-sm">
+                                    <li class="flex justify-between items-center pb-2 border-b border-white/5">
+                                        <span class="text-brand-muted">Lunes a Jueves</span>
+                                        <span class="font-medium text-white">7:00 PM – 10:00 PM</span>
+                                    </li>
+                                    <li class="flex justify-between items-center pb-2 border-b border-white/5">
+                                        <span class="text-brand-muted">Viernes</span>
+                                        <span class="font-medium text-brand-gold">7:00 PM – 12:00 AM</span>
+                                    </li>
+                                    <li class="flex justify-between items-center">
+                                        <span class="text-brand-muted">Sábados</span>
+                                        <span class="font-medium text-brand-gold">7:00 PM – 2:00 AM</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de Métodos de Pago Aceptados -->
+                    <div class="p-6 rounded-2xl bg-brand-surface border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold shrink-0 mt-0.5">
+                                <i data-lucide="credit-card" class="w-5 h-5"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="font-display font-semibold text-lg text-white mb-3">Métodos de Pago</h3>
+                                <ul class="space-y-2.5 text-sm">
+                                    <li class="flex items-center gap-2.5 text-brand-text/90">
+                                        <i data-lucide="banknote" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                                        <span>Efectivo en físico</span>
+                                    </li>
+                                    <li class="flex items-center gap-2.5 text-brand-text/90">
+                                        <i data-lucide="credit-card" class="w-4 h-4 text-brand-gold shrink-0"></i>
+                                        <span>Tarjetas de Débito / Crédito</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Contenedor combinado: Bloque de Dirección junto al Mapa Interactivo -->
+                <div class="rounded-2xl bg-brand-surface border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Columna izquierda: Información de Dirección (5 columnas) -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-5">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white">Dirección</h3>
+                            <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                                Una cuadra atrás de la Gasolinera El Valle, Jesús de Otoro, Intibucá.
+                            </p>
+                            <div class="mt-4 p-3.5 rounded-xl bg-brand-bg/70 border border-white/5">
+                                <span class="text-[11px] uppercase tracking-wider text-brand-muted block">Código de ubicación</span>
+                                <span class="text-sm text-brand-gold font-medium mt-0.5 block">F2V7+GV8, RN-22, Jesús de Otoro, Intibucá</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-white/5">
+                            <a href="https://www.google.com/maps/search/?api=1&query=14.49378,-87.98531" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-brand-bg bg-brand-gold hover:bg-brand-goldHover px-5 py-3 rounded-xl transition-colors">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                                <span>Cómo llegar en Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Mapa Interactivo Embebido (7 columnas) -->
+                    <div class="lg:col-span-7 flex flex-col min-h-[340px] sm:min-h-[380px]">
+                        <div class="px-5 py-3 bg-brand-elevated/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-xs text-white font-medium">
+                                <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                                <span>F2V7+GV8, RN-22, Jesús de Otoro, Intibucá</span>
+                            </div>
+                            <span class="text-[11px] text-brand-gold font-medium">Vista del mapa</span>
+                        </div>
+                        
+                        <div class="relative flex-1 w-full min-h-[300px]">
+                            <iframe 
+                                title="Mapa de ubicación de Catrachos Bar en Jesús de Otoro, Intibucá"
+                                src="https://maps.google.com/maps?q=14.49378,-87.98531&t=&z=18&ie=UTF8&iwloc=&output=embed"
+                                class="absolute inset-0 w-full h-full border-0 invert-[90%] hue-rotate-180 contrast-[95%]"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. PIE DE PÁGINA (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-brand-bg border-t border-white/10 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-display font-bold text-lg text-white">CATRACHOS <span class="text-brand-gold">BAR</span></span>
+                <p class="text-xs text-brand-muted mt-1">Una cuadra atrás de la Gasolinera El Valle (F2V7+GV8, RN-22), Jesús de Otoro, Intibucá.</p>
+            </div>
+            <div class="text-xs text-brand-muted">
+                <p>© 2026 Catrachos Bar. Todos los derechos reservados.</p>
+                <p class="mt-1 text-[11px] text-white/40">Consumo responsable • Solo para mayores de 18 años.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación flotante limpia (Reemplaza a alert() para mensajes informativos) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-brand-elevated border border-brand-gold/40 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+        <i data-lucide="info" class="w-5 h-5 text-brand-gold shrink-0"></i>
+        <p id="toast-message" class="text-xs leading-relaxed text-brand-text"></p>
+    </div>
+
+    <!-- =====================================================================
+         7. JAVASCRIPT: CATÁLOGO DE PRODUCTOS, FILTROS Y CARRUSEL
+         ===================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * BASE DE DATOS DE PRODUCTOS (12 productos exactos de la ficha)
+         * 
+         * GUÍA RÁPIDA PARA ACTUALIZAR MÁS ADELANTE:
+         * 1. Cuando recibas los precios: cambia precio: "L. Por confirmar" 
+         *    por el valor real, por ejemplo: precio: "L. 45.00"
+         * 2. Cuando recibas las fotos: cambia imagen: "" por la ruta de tu 
+         *    archivo, por ejemplo: imagen: "img/corona.jpg"
+         * ===================================================================
+         */
+        const productosBar = [
+            {
+                id: 1,
+                nombre: "Cerveza Corona",
+                categoria: "Cervezas",
+                descripcion: "Cerveza mexicana de sabor ligero y refrescante, ideal para disfrutar en momentos de relajación, reuniones y ocasiones especiales.",
+                caracteristicas: "Tipo lager, en botella.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: "" // Ejemplo futuro: "img/cerveza-corona.jpg"
+            },
+            {
+                id: 2,
+                nombre: "Cerveza Ultra",
+                categoria: "Cervezas",
+                descripcion: "Cerveza ligera y refrescante, pensada para quienes prefieren una bebida de sabor suave para disfrutar en diferentes ocasiones.",
+                caracteristicas: "Botella o lata según variedad.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: ""
+            },
+            {
+                id: 3,
+                nombre: "Cerveza Barena",
+                categoria: "Cervezas",
+                descripcion: "Cerveza hondureña de sabor suave y refrescante, ideal para acompañar comidas y compartir en reuniones con amigos.",
+                caracteristicas: "Tipo lager, botella o lata.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: ""
+            },
+            {
+                id: 4,
+                nombre: "Cerveza Caguama",
+                categoria: "Cervezas",
+                descripcion: "Presentación de cerveza de mayor tamaño, ideal para quienes buscan una opción para compartir o disfrutar durante reuniones y convivencias.",
+                caracteristicas: "Botella grande (940 ml a 1 litro).",
+                precio: "L. Por confirmar",
+                destacado: false,
+                imagen: ""
+            },
+            {
+                id: 5,
+                nombre: "Cerveza Salvavidas",
+                categoria: "Cervezas",
+                descripcion: "Cerveza hondureña refrescante, ideal para disfrutar en reuniones, celebraciones o acompañando comidas.",
+                caracteristicas: "Tipo lager, botella o lata.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: ""
+            },
+            {
+                id: 6,
+                nombre: "Cerveza Imperial",
+                categoria: "Cervezas",
+                descripcion: "Cerveza de sabor agradable y refrescante, ideal para disfrutar en reuniones, celebraciones o para acompañar diferentes platillos.",
+                caracteristicas: "Tipo lager, diferentes presentaciones.",
+                precio: "L. Por confirmar",
+                destacado: false,
+                imagen: ""
+            },
+            {
+                id: 7,
+                nombre: "Cerveza Modelo",
+                categoria: "Cervezas",
+                descripcion: "Cerveza mexicana reconocida por su sabor equilibrado, ideal para quienes buscan una bebida refrescante para acompañar sus momentos de convivencia.",
+                caracteristicas: "Tipo lager, en botella.",
+                precio: "L. Por confirmar",
+                destacado: false,
+                imagen: ""
+            },
+            {
+                id: 8,
+                nombre: "Vodka",
+                categoria: "Vodka",
+                descripcion: "Bebida alcohólica de sabor neutro, utilizada para preparar diferentes cócteles y combinaciones, ofreciendo variedad en las opciones disponibles para el cliente.",
+                caracteristicas: "Destilado neutro, diferentes tamaños.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: ""
+            },
+            {
+                id: 9,
+                nombre: "Buchanan's",
+                categoria: "Whisky",
+                descripcion: "Whisky escocés reconocido por su sabor suave y carácter distintivo, ideal para quienes buscan una bebida de calidad para disfrutar en ocasiones especiales.",
+                caracteristicas: "Whisky escocés, diferentes presentaciones de botella.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: ""
+            },
+            {
+                id: 10,
+                nombre: "Tequila 1800",
+                categoria: "Tequilas",
+                descripcion: "Tequila de origen mexicano elaborado a partir de agave azul, reconocido por su sabor y calidad, ideal para disfrutar en diferentes ocasiones.",
+                caracteristicas: "100% agave azul, diferentes variedades.",
+                precio: "L. Por confirmar",
+                destacado: true,
+                imagen: ""
+            },
+            {
+                id: 11,
+                nombre: "Tequila Gran Malo",
+                categoria: "Tequilas",
+                descripcion: "Bebida alcohólica de sabor distintivo, ideal para quienes buscan una opción diferente para disfrutar en ocasiones especiales o reuniones.",
+                caracteristicas: "Sabores característicos, presentación en botella.",
+                precio: "L. Por confirmar",
+                destacado: false,
+                imagen: ""
+            },
+            {
+                id: 12,
+                nombre: "Tequila Jarana",
+                categoria: "Tequilas",
+                descripcion: "Marca mexicana de tequila 100 % de agave azul.",
+                caracteristicas: "Elaborado a partir de agave azul, presentación en botella.",
+                precio: "L. Por confirmar",
+                destacado: false,
+                imagen: ""
+            }
+        ];
+
+        /**
+         * Devuelve el ícono de Lucide adecuado según la categoría de bebida
+         */
+        function obtenerIconoCategoria(categoria) {
+            switch (categoria) {
+                case 'Cervezas': return 'beer';
+                case 'Tequilas': return 'flame';
+                case 'Whisky': return 'wine';
+                case 'Vodka': return 'martini';
+                default: return 'glass-water';
+            }
+        }
+
+        /**
+         * Renderiza la cinta superior de productos destacados en la sección Inicio
+         */
+        function renderizarCintaDestacados() {
+            const stripContainer = document.getElementById('featured-strip');
+            const destacados = productosBar.filter(p => p.destacado);
+            // Duplicamos el arreglo para lograr un desplazamiento infinito continuo sin cortes
+            const itemsCinta = [...destacados, ...destacados];
+
+            stripContainer.innerHTML = itemsCinta.map(prod => `
+                <a href="#productos" class="flex items-center gap-3.5 bg-brand-surface border border-white/10 hover:border-brand-gold/50 rounded-xl px-4 py-3 min-w-[230px] transition-colors group">
+                    <div class="w-11 h-11 rounded-lg bg-brand-elevated flex items-center justify-center text-brand-gold shrink-0 overflow-hidden">
+                        ${prod.imagen 
+                            ? `<img src="${prod.imagen}" alt="${prod.nombre}" class="w-full h-full object-cover">`
+                            : `<i data-lucide="${obtenerIconoCategoria(prod.categoria)}" class="w-5 h-5"></i>`
+                        }
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-[10px] uppercase tracking-wider text-brand-gold font-semibold block">${prod.categoria}</span>
+                        <h3 class="font-display font-semibold text-sm text-white truncate group-hover:text-brand-gold transition-colors">${prod.nombre}</h3>
+                        <span class="text-[11px] text-brand-muted block truncate">${prod.precio}</span>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        /**
+         * Renderiza las tarjetas de productos en la cuadrícula principal según el filtro activo
+         */
+        function renderizarProductos(categoriaFiltro = 'Todos') {
+            const grid = document.getElementById('products-grid');
+            
+            const filtrados = categoriaFiltro === 'Todos' 
+                ? productosBar 
+                : productosBar.filter(p => p.categoria === categoriaFiltro);
+
+            grid.innerHTML = filtrados.map(prod => {
+                const icono = obtenerIconoCategoria(prod.categoria);
+                
+                // Bloque de imagen: si 'prod.imagen' tiene URL muestra <img>, de lo contrario muestra un marcador limpio listo para foto
+                const bloqueVisual = prod.imagen 
+                    ? `<img src="${prod.imagen}" alt="${prod.nombre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brand-elevated/80 to-brand-surface p-4 text-center">
+                           <div class="w-12 h-12 rounded-2xl bg-brand-bg/70 border border-white/10 flex items-center justify-center text-brand-gold mb-2.5 group-hover:scale-110 transition-transform">
+                               <i data-lucide="${icono}" class="w-6 h-6"></i>
+                           </div>
+                           <span class="text-[11px] font-medium text-brand-muted tracking-wide">Fotografía por confirmar</span>
+                       </div>`;
+
+                return `
+                <article class="group bg-brand-surface border border-white/10 hover:border-brand-gold/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <!-- Contenedor visual superior (Aspecto 16:10 ideal para fotos de botellas/bebidas) -->
+                        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/5">
+                            ${bloqueVisual}
+                            <!-- Etiqueta de categoría -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-brand-bg/85 backdrop-blur-sm border border-white/10 text-xs font-medium text-brand-gold">
+                                ${prod.categoria}
+                            </span>
+                        </div>
+
+                        <!-- Información textual del producto -->
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-brand-gold transition-colors">
+                                ${prod.nombre}
+                            </h3>
+                            <p class="text-sm text-brand-muted mt-2.5 leading-relaxed">
+                                ${prod.descripcion}
+                            </p>
+                            
+                            <!-- Características / Presentación -->
+                            <div class="mt-4 pt-3.5 border-t border-white/5 flex items-start gap-2 text-xs text-brand-text/90">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+                                <span>${prod.caracteristicas}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie de tarjeta: Precio informativo único alineado a la derecha -->
+                    <div class="px-6 py-4 bg-brand-elevated/40 border-t border-white/5 flex items-center justify-end">
+                        <div class="px-4 py-2 rounded-xl bg-brand-bg/60 border border-white/5 flex items-center gap-3">
+                            <span class="text-[11px] uppercase tracking-wider text-brand-muted">Precio</span>
+                            <span class="font-display font-semibold text-sm text-brand-gold">${prod.precio}</span>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            // Re-inicializar íconos de Lucide en los nuevos elementos creados
+            lucide.createIcons();
+        }
+
+        /**
+         * Configura los eventos de clic para los botones de filtro
+         */
+        function inicializarFiltros() {
+            const botones = document.querySelectorAll('.filter-btn');
+            
+            botones.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Restablecer estilos de todos los botones
+                    botones.forEach(b => {
+                        b.classList.remove('bg-brand-gold', 'text-brand-bg', 'active');
+                        b.classList.add('bg-brand-surface', 'text-brand-muted', 'border', 'border-white/10');
+                    });
+
+                    // Activar botón seleccionado
+                    btn.classList.remove('bg-brand-surface', 'text-brand-muted', 'border', 'border-white/10');
+                    btn.classList.add('bg-brand-gold', 'text-brand-bg', 'active');
+
+                    // Filtrar productos
+                    const categoria = btn.getAttribute('data-filter');
+                    renderizarProductos(categoria);
+                });
+            });
+        }
+
+        /**
+         * Control del menú desplegable en dispositivos móviles
+         */
+        function inicializarMenuMovil() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+
+        /**
+         * Muestra una notificación limpia en pantalla (sin usar alert)
+         */
+        let toastTimeout;
+        function mostrarAvisoMultimedia(titulo) {
+            const toast = document.getElementById('toast-notification');
+            const msg = document.getElementById('toast-message');
+            
+            msg.textContent = `${titulo}: Espacio listo en el código para insertar el archivo de video/foto autorizado por el local.`;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Inicializar toda la aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCintaDestacados();
+            renderizarProductos('Todos');
+            inicializarFiltros();
+            inicializarMenuMovil();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
