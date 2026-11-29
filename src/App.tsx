@@ -949,20 +949,11 @@ export default function App() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 text-xs text-[#9CA3AF]">
-            <div>
-              <p>© 2026 Catrachos Bar. Todos los derechos reservados.</p>
-              <p className="mt-1">
-                Consumo responsable · Solo para mayores de 18 años.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="px-3.5 py-2 rounded-lg bg-[#1A1A1A] hover:bg-[#242424] border border-white/10 text-xs font-medium text-[#D4A359] transition-colors whitespace-nowrap"
-            >
-              Revisión Pre-Lanzamiento ({confirmedCount}/{products.length})
-            </button>
+          <div className="text-xs text-[#9CA3AF] md:text-right">
+            <p>© 2026 Catrachos Bar. Todos los derechos reservados.</p>
+            <p className="mt-1">
+              Consumo responsable · Solo para mayores de 18 años.
+            </p>
           </div>
         </div>
       </footer>
