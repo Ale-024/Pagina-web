@@ -1,3 +1,36 @@
+import heroBarImg from '../assets/images/logo.jpeg';
+import localImg from '../assets/images/local.jpeg';
+import barraImg from '../assets/images/barra.jpeg';
+import galleryFiestaImg from '../assets/images/catrachos_gallery_fiesta_1795630447545.jpg';
+import tequilaWhiskyImg from '../assets/images/catrachos_tequila_whisky_1795630447774.jpg';
+import vodkaCoctelesImg from '../assets/images/catrachos_vodka_cocteles_1795630447654.jpg';
+import refrescosFriosImg from '../assets/images/catrachos_refrescos_frios_1795634422034.jpg';
+
+import coronaImg from '../assets/images/corona.png';
+import ultraImg from '../assets/images/ultra.png';
+import barenaImg from '../assets/images/barena.png';
+import caguamaImg from '../assets/images/caguama.png';
+import salvavidaImg from '../assets/images/salvavidas.png';
+import imperialImg from '../assets/images/imperial.png';
+import modeloImg from '../assets/images/modelo.png';
+import vodkaImg from '../assets/images/vodka.png';
+import buchanansImg from '../assets/images/bucana.png';
+import tequila1800Img from '../assets/images/1800.png';
+import granMaloImg from '../assets/images/granmalo.png';
+import jaranaImg from '../assets/images/JARANA.png';
+import cocacolaImg from '../assets/images/cocacola.png';
+import frescaImg from '../assets/images/fresca.png';
+import uvaImg from '../assets/images/uva.png';
+import canadaDryImg from '../assets/images/canadadry.png';
+
+import video1Url from '../assets/images/video1.mp4';
+import video2Url from '../assets/images/video2.mp4';
+import video3Url from '../assets/images/video3.mp4';
+import video4Url from '../assets/images/video4.mp4';
+import video5Url from '../assets/images/video5.mp4';
+import video6Url from '../assets/images/video6.mp4';
+import video7Url from '../assets/images/video7.mp4';
+
 export type ProductCategory =
   | 'Cervezas'
   | 'Tequilas'
@@ -37,30 +70,30 @@ export interface VenueConfig {
 }
 
 export const GENERATED_IMAGES = {
-  heroBar: '/src/assets/images/logo.jpeg',
-  local: '/src/assets/images/local.jpeg',
-  barra: '/src/assets/images/barra.jpeg',
-  galleryFiesta: '/src/assets/images/catrachos_gallery_fiesta_1795630447545.jpg',
-  tequilaWhisky: '/src/assets/images/catrachos_tequila_whisky_1795630447774.jpg',
-  vodkaCocteles: '/src/assets/images/catrachos_vodka_cocteles_1795630447654.jpg',
-  refrescosFrios: '/src/assets/images/catrachos_refrescos_frios_1795634422034.jpg',
-  video: '/src/assets/images/video1.mp4',
-  corona: '/src/assets/images/corona.png',
-  ultra: '/assets/aistudio/ultra_6a1bda97.png',
-  barena: '/assets/aistudio/barena_a936375d.png',
-  caguama: '/src/assets/images/caguama.png',
-  salvavida: '/assets/aistudio/salvavidas_ee68e0c5.png',
-  imperial: '/src/assets/images/imperial.png',
-  modelo: '/src/assets/images/modelo.png',
-  vodka: '/src/assets/images/vodka.png',
-  buchanans: '/src/assets/images/bucana.png',
-  tequila1800: '/src/assets/images/1800.png',
-  granMalo: '/src/assets/images/granmalo.png',
-  jarana: '/src/assets/images/JARANA.png',
-  cocacola: '/src/assets/images/cocacola.png',
-  fresca: '/src/assets/images/fresca.png',
-  uva: '/src/assets/images/uva.png',
-  canadaDry: '/src/assets/images/canadadry.png',
+  heroBar: heroBarImg,
+  local: localImg,
+  barra: barraImg,
+  galleryFiesta: galleryFiestaImg,
+  tequilaWhisky: tequilaWhiskyImg,
+  vodkaCocteles: vodkaCoctelesImg,
+  refrescosFrios: refrescosFriosImg,
+  video: video1Url,
+  corona: coronaImg,
+  ultra: ultraImg,
+  barena: barenaImg,
+  caguama: caguamaImg,
+  salvavida: salvavidaImg,
+  imperial: imperialImg,
+  modelo: modeloImg,
+  vodka: vodkaImg,
+  buchanans: buchanansImg,
+  tequila1800: tequila1800Img,
+  granMalo: granMaloImg,
+  jarana: jaranaImg,
+  cocacola: cocacolaImg,
+  fresca: frescaImg,
+  uva: uvaImg,
+  canadaDry: canadaDryImg,
 } as const;
 
 export interface GalleryVideoItem {
@@ -74,49 +107,49 @@ export interface GalleryVideoItem {
 export const GALLERY_VIDEOS: GalleryVideoItem[] = [
   {
     id: 'video1',
-    src: '/src/assets/images/video1.mp4',
+    src: video1Url,
     title: 'Ambiente en Catrachos Bar · Video 1',
     column: 'left',
     aspectClass: 'aspect-[16/10]',
   },
   {
     id: 'video2',
-    src: '/src/assets/images/video2.mp4',
+    src: video2Url,
     title: 'Noches en Catrachos Bar · Video 2',
     column: 'left',
     aspectClass: 'aspect-[4/5]',
   },
   {
     id: 'video3',
-    src: '/src/assets/images/video3.mp4',
+    src: video3Url,
     title: 'Barra y bebidas frías · Video 3',
     column: 'left',
     aspectClass: 'aspect-[16/10]',
   },
   {
     id: 'video4',
-    src: '/src/assets/images/video4.mp4',
+    src: video4Url,
     title: 'Música y fiesta · Video 4',
     column: 'left',
     aspectClass: 'aspect-[16/10]',
   },
   {
     id: 'video5',
-    src: '/src/assets/images/video5.mp4',
+    src: video5Url,
     title: 'Recorrido del local · Video 5',
     column: 'right',
     aspectClass: 'aspect-[3/4]',
   },
   {
     id: 'video6',
-    src: '/src/assets/images/video6.mp4',
+    src: video6Url,
     title: 'Compartiendo en el bar · Video 6',
     column: 'right',
     aspectClass: 'aspect-[16/10]',
   },
   {
     id: 'video7',
-    src: '/src/assets/images/video7.mp4',
+    src: video7Url,
     title: 'Noches de fin de semana · Video 7',
     column: 'right',
     aspectClass: 'aspect-[4/5]',
