@@ -19,7 +19,7 @@ jobs:
           node-version: 20
       - name: Install and Build
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
