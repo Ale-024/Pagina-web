@@ -359,135 +359,161 @@ export default function App() {
         {activePage === 'inicio' && (
           <>
             {/* =================================================================
-                1. PÁGINA INICIO (HERO CON LOGO + CINTA DESTACADA)
+                1. PÁGINA INICIO (HERO EDITORIAL + CINTA DE BARRA)
             ================================================================= */}
-            <section id="inicio" className="relative overflow-hidden border-b border-white/10">
-              <div className="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-14 md:pt-12 md:pb-18">
-                {/* Hero Visual Banner (Split: fondo negro para texto + logo del bar) */}
-                <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#080808] grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px] sm:min-h-[460px] lg:min-h-[490px]">
-                  {/* Columna izquierda: Fondo negro con tipografía y botones */}
-                  <div className="lg:col-span-6 bg-[#080808] p-7 sm:p-10 md:p-12 lg:p-14 flex flex-col justify-center">
-                    <p className="text-xs sm:text-sm font-medium text-[#D4A359] tracking-wide mb-3">
-                      Jesús de Otoro · Intibucá · Honduras
-                    </p>
+            <section id="inicio" className="bg-[#080808] border-b border-white/10">
+              <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  {/* Columna izquierda: Fondo negro con tipografía, acciones y datos clave */}
+                  <div className="lg:col-span-6 py-10 sm:py-14 lg:py-16 lg:pr-12 flex flex-col justify-between">
+                    <div>
+                      <p className="text-xs sm:text-sm font-medium text-[#D4A359] tracking-wide mb-4">
+                        Jesús de Otoro · Intibucá · Honduras
+                      </p>
 
-                    <h1 className="font-display font-bold text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight text-white">
-                      Catrachos <span className="text-[#D4A359]">Bar</span>
-                    </h1>
+                      <h1 className="font-display font-bold text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.04] tracking-tight text-white">
+                        Catrachos <span className="text-[#D4A359]">Bar</span>
+                      </h1>
 
-                    <p className="mt-4 text-base sm:text-lg text-[#E5E7EB] leading-relaxed max-w-xl">
-                      {venue.slogan}
-                    </p>
+                      <p className="mt-5 text-base sm:text-lg text-[#D1D5DB] leading-relaxed max-w-xl">
+                        {venue.slogan}
+                      </p>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-4">
-                      <a
-                        href="#productos"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('productos');
-                        }}
-                        className="inline-flex items-center justify-center gap-2 bg-[#D4A359] hover:bg-[#E0B470] text-[#121212] font-display font-semibold text-sm px-6 py-3 rounded-xl transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <span>Ver menú de bebidas</span>
-                        <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
-                      </a>
+                      <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <a
+                          href="#productos"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigateTo('productos');
+                          }}
+                          className="inline-flex items-center justify-center gap-2 bg-[#D4A359] hover:bg-[#E0B470] text-[#121212] font-display font-semibold text-sm px-6 py-3 rounded-md transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <span>Ver menú de bebidas</span>
+                          <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                        </a>
 
-                      <a
-                        href="#ubicacion"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          navigateTo('inicio', 'ubicacion');
-                        }}
-                        className="inline-flex items-center justify-center gap-2 bg-[#161616] hover:bg-[#222222] text-white border border-white/15 font-medium text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <Clock className="w-4 h-4 text-[#D4A359]" aria-hidden="true" />
-                        <span>Horarios y ubicación</span>
-                      </a>
+                        <a
+                          href="#ubicacion"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigateTo('inicio', 'ubicacion');
+                          }}
+                          className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#161616] text-white border border-white/15 font-medium text-sm px-5 py-3 rounded-md transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <Clock className="w-4 h-4 text-[#D4A359]" aria-hidden="true" />
+                          <span>Horarios y ubicación</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Línea editorial inferior sin cajas */}
+                    <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#9CA3AF]">
+                      <span>
+                        Viernes <strong className="text-[#E5E7EB] font-medium tabular-nums">7:00 PM – 12:00 AM</strong>
+                      </span>
+                      <span className="text-white/20" aria-hidden="true">·</span>
+                      <span>
+                        Sábados <strong className="text-[#D4A359] font-medium tabular-nums">7:00 PM – 2:00 AM</strong>
+                      </span>
+                      <span className="text-white/20" aria-hidden="true">·</span>
+                      <span>Efectivo y Tarjetas</span>
                     </div>
                   </div>
 
-              {/* Columna derecha: Logo del bar */}
-              <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-full bg-[#080808] border-t lg:border-t-0 lg:border-l border-white/10 overflow-hidden">
-                <img
-                  src={GENERATED_IMAGES.heroBar}
-                  alt="Logo oficial de Catrachos Bar en Jesús de Otoro, Intibucá"
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center"
-                />
-                <div
-                  className="hidden lg:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#080808] to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-              </div>
-            </div>
-
-            {/* Cinta en movimiento con los productos del bar */}
-            <div className="mt-10">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-display text-xs uppercase tracking-widest text-[#9CA3AF] font-semibold">
-                  Nuestro menú en la barra
-                </span>
-                <span className="text-xs text-[#9CA3AF] hidden sm:inline">
-                  Pasa el cursor para pausar
-                </span>
-              </div>
-
-              <div className="relative overflow-hidden rounded-xl bg-[#1A1A1A]/70 border border-white/10 py-3">
-                <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#121212] to-transparent z-10 pointer-events-none" />
-                <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#121212] to-transparent z-10 pointer-events-none" />
-
-                <div className="animate-marquee">
-                  {[0, 1].map((trackIdx) => (
+                  {/* Columna derecha: Logo del bar integrado sin borde de tarjeta */}
+                  <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[480px] bg-[#080808] border-t lg:border-t-0 lg:border-l border-white/10 overflow-hidden">
+                    <img
+                      src={GENERATED_IMAGES.heroBar}
+                      alt="Logo oficial de Catrachos Bar en Jesús de Otoro, Intibucá"
+                      referrerPolicy="no-referrer"
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
                     <div
-                      key={trackIdx}
-                      aria-hidden={trackIdx === 1}
-                      className="flex items-center gap-4 pr-4 shrink-0"
-                    >
-                      {products.map((prod) => {
-                        const priceInfo = formatPriceDisplay(prod.precio);
-                        return (
-                          <a
-                            key={`${trackIdx}-${prod.id}`}
-                            href="#productos"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              navigateTo('productos');
-                            }}
-                            tabIndex={trackIdx === 1 ? -1 : undefined}
-                            className="flex items-center gap-3.5 bg-[#1A1A1A] border border-white/10 hover:border-[#D4A359]/60 rounded-xl px-3.5 py-2.5 min-w-[235px] transition-colors group shrink-0"
-                          >
-                            <img
-                              src={prod.imagen}
-                              alt={prod.nombre}
-                              referrerPolicy="no-referrer"
-                              className={`w-11 h-11 rounded-lg border border-white/10 shrink-0 ${
-                                prod.imageFit === 'contain'
-                                  ? 'object-contain bg-[#121212] p-1'
-                                  : 'object-cover'
-                              }`}
-                            />
-                            <div className="min-w-0">
-                              <span className="text-[11px] text-[#D4A359] font-medium block">
-                                {prod.categoria}
-                              </span>
-                              <span className="font-display font-semibold text-sm text-white truncate block group-hover:text-[#D4A359] transition-colors">
-                                {prod.nombre}
-                              </span>
-                              <span className="text-xs font-mono tabular-nums text-[#9CA3AF] block truncate">
-                                {priceInfo.text}
-                              </span>
-                            </div>
-                          </a>
-                        );
-                      })}
-                    </div>
-                  ))}
+                      className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#080808] via-[#080808]/60 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="hidden lg:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#080808]/80 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Cinta en movimiento con los productos del bar (sin caja contenedora externa) */}
+            <div className="bg-[#121212] border-b border-white/10 py-6">
+              <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+                <div className="flex items-center justify-between mb-3.5">
+                  <span className="font-display text-xs uppercase tracking-widest text-[#9CA3AF] font-semibold">
+                    Nuestro menú en la barra
+                  </span>
+                  <a
+                    href="#productos"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('productos');
+                    }}
+                    className="text-xs font-medium text-[#D4A359] hover:underline underline-offset-4 transition-colors"
+                  >
+                    Ver catálogo completo →
+                  </a>
+                </div>
+
+                <div className="relative overflow-hidden">
+                  <div className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#121212] to-transparent z-10 pointer-events-none" />
+                  <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#121212] to-transparent z-10 pointer-events-none" />
+
+                  <div className="animate-marquee">
+                    {[0, 1].map((trackIdx) => (
+                      <div
+                        key={trackIdx}
+                        aria-hidden={trackIdx === 1}
+                        className="flex items-center gap-3.5 pr-3.5 shrink-0"
+                      >
+                        {products.map((prod) => {
+                          const priceInfo = formatPriceDisplay(prod.precio);
+                          return (
+                            <a
+                              key={`${trackIdx}-${prod.id}`}
+                              href="#productos"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                navigateTo('productos');
+                              }}
+                              tabIndex={trackIdx === 1 ? -1 : undefined}
+                              className="flex items-center gap-3 bg-[#181818] hover:bg-[#202020] border border-white/10 hover:border-[#D4A359]/60 rounded-lg px-3.5 py-2.5 min-w-[230px] transition-colors group shrink-0"
+                            >
+                              <img
+                                src={prod.imagen}
+                                alt={prod.nombre}
+                                referrerPolicy="no-referrer"
+                                className={`w-10 h-10 rounded-md border border-white/10 shrink-0 ${
+                                  prod.imageFit === 'contain'
+                                    ? 'object-contain bg-[#121212] p-1'
+                                    : 'object-cover'
+                                }`}
+                              />
+                              <div className="min-w-0">
+                                <span className="text-[11px] text-[#D4A359] font-medium block">
+                                  {prod.categoria}
+                                </span>
+                                <span className="font-display font-semibold text-sm text-white truncate block group-hover:text-[#D4A359] transition-colors">
+                                  {prod.nombre}
+                                </span>
+                                <span className="text-xs font-mono tabular-nums text-[#9CA3AF] block truncate">
+                                  {priceInfo.text}
+                                </span>
+                              </div>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
           </>
         )}
 
@@ -779,159 +805,137 @@ export default function App() {
             4. SECCIÓN UBICACIÓN, HORARIOS Y MAPA (EN INICIO)
         ================================================================= */}
         {activePage === 'inicio' && (
-          <section id="ubicacion" className="py-16 md:py-22 bg-[#161616]">
-          <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-            <div className="mb-10">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#D4A359] mb-2">
-                Visítanos
-              </p>
-              <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
-                Ubicación y Horarios
-              </h2>
-            </div>
+          <section id="ubicacion" className="py-14 md:py-20 bg-[#161616]">
+            <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+                {/* Columna izquierda: Información editorial con separadores finos */}
+                <div className="lg:col-span-5 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[#D4A359] mb-2">
+                      Visítanos
+                    </p>
+                    <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+                      Ubicación y Horarios
+                    </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              {/* Horarios */}
-              <div className="p-6 rounded-2xl bg-[#1A1A1A] border border-white/10">
-                <div className="flex items-center gap-3 mb-4">
-                  <Clock className="w-5 h-5 text-[#D4A359]" aria-hidden="true" />
-                  <h3 className="font-display font-semibold text-lg text-white">
-                    Horarios de Atención
-                  </h3>
-                </div>
-                <ul className="space-y-3 text-sm">
-                  {venue.horarios.map((item, index) => (
-                    <li
-                      key={item.id}
-                      className={`flex justify-between items-center gap-4 ${
-                        index < venue.horarios.length - 1
-                          ? 'pb-3 border-b border-white/10'
-                          : ''
-                      }`}
-                    >
-                      <span className="text-[#9CA3AF]">{item.dias}</span>
-                      <span
-                        className={`font-medium tabular-nums ${
-                          item.destacado ? 'text-[#D4A359]' : 'text-white'
-                        }`}
-                      >
-                        {item.horario}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                    <div className="mt-6">
+                      <p className="text-base text-[#F3F4F6] font-medium">
+                        Jesús de Otoro, Intibucá
+                      </p>
+                      <p className="text-sm text-[#D1D5DB] mt-1.5 leading-relaxed">
+                        {venue.direccion}
+                      </p>
+                      <p className="text-xs text-[#D4A359] mt-2 font-mono">
+                        {venue.codigoUbicacion}
+                      </p>
+                    </div>
 
-              {/* Métodos de Pago */}
-              <div className="p-6 rounded-2xl bg-[#1A1A1A] border border-white/10 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <CreditCard
-                      className="w-5 h-5 text-[#D4A359]"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display font-semibold text-lg text-white">
-                      Métodos de Pago
-                    </h3>
+                    {/* Horarios sin tarjeta redundante */}
+                    <div className="mt-7 pt-6 border-t border-white/10">
+                      <h3 className="font-display font-semibold text-sm uppercase tracking-wider text-[#9CA3AF] mb-4">
+                        Horarios de Atención
+                      </h3>
+                      <ul className="space-y-2.5 text-sm">
+                        {venue.horarios.map((item, index) => (
+                          <li
+                            key={item.id}
+                            className={`flex justify-between items-center gap-4 ${
+                              index < venue.horarios.length - 1
+                                ? 'pb-2.5 border-b border-white/10'
+                                : ''
+                            }`}
+                          >
+                            <span className="text-[#9CA3AF]">{item.dias}</span>
+                            <span
+                              className={`font-medium tabular-nums ${
+                                item.destacado ? 'text-[#D4A359]' : 'text-white'
+                              }`}
+                            >
+                              {item.horario}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Métodos de pago integrados limpiamente */}
+                    <div className="mt-7 pt-6 border-t border-white/10">
+                      <h3 className="font-display font-semibold text-sm uppercase tracking-wider text-[#9CA3AF] mb-3">
+                        Métodos de Pago
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#E5E7EB]">
+                        <span className="inline-flex items-center gap-2">
+                          <Banknote
+                            className="w-4 h-4 text-[#D4A359] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{venue.metodosPago[0]}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-2">
+                          <CreditCard
+                            className="w-4 h-4 text-[#D4A359] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{venue.metodosPago[1]}</span>
+                        </span>
+                      </div>
+                      <p className="mt-2.5 text-xs text-[#9CA3AF]">
+                        Precios expresados en Lempiras hondureños (L.) al confirmar en barra.
+                      </p>
+                    </div>
                   </div>
-                  <ul className="space-y-3 text-sm">
-                    <li className="flex items-center gap-3 text-[#E5E7EB]">
-                      <Banknote
-                        className="w-4 h-4 text-[#D4A359] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{venue.metodosPago[0]}</span>
-                    </li>
-                    <li className="flex items-center gap-3 text-[#E5E7EB]">
-                      <CreditCard
-                        className="w-4 h-4 text-[#D4A359] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{venue.metodosPago[1]}</span>
-                    </li>
-                  </ul>
-                </div>
 
-                <p className="mt-6 pt-4 border-t border-white/10 text-xs text-[#9CA3AF]">
-                  Precios expresados en Lempiras hondureños (L.) al confirmar en barra.
-                </p>
-              </div>
-            </div>
-
-            {/* Dirección + Mapa */}
-            <div className="rounded-2xl bg-[#1A1A1A] border border-white/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-                <div>
-                  <div className="flex items-center gap-2.5 text-[#D4A359] mb-4">
-                    <MapPin className="w-5 h-5" aria-hidden="true" />
-                    <span className="text-xs font-semibold uppercase tracking-wider">
-                      Dirección exacta
-                    </span>
-                  </div>
-                  <h3 className="font-display font-bold text-2xl text-white">
-                    Jesús de Otoro, Intibucá
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#D1D5DB] mt-3 leading-relaxed">
-                    {venue.direccion}
-                  </p>
-                  <div className="mt-5 pt-4 border-t border-white/10">
-                    <span className="text-xs uppercase tracking-wider text-[#9CA3AF] block">
-                      Código de ubicación
-                    </span>
-                    <span className="text-sm text-[#D4A359] font-medium mt-1 block">
-                      {venue.codigoUbicacion}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-                  <a
-                    href={venue.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#121212] bg-[#D4A359] hover:bg-[#E0B470] px-5 py-3 rounded-xl transition-colors whitespace-nowrap"
-                  >
-                    <Navigation className="w-4 h-4" aria-hidden="true" />
-                    <span>Abrir en Google Maps</span>
-                  </a>
-
-                  {cleanWhatsappDigits && (
+                  {/* Acciones de ubicación */}
+                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3">
                     <a
-                      href={`https://wa.me/${cleanWhatsappDigits}`}
+                      href={venue.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-white bg-[#242424] hover:bg-[#2E2E2E] border border-white/10 px-5 py-3 rounded-xl transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#121212] bg-[#D4A359] hover:bg-[#E0B470] px-5 py-3 rounded-md transition-colors whitespace-nowrap"
                     >
-                      <MessageCircle
-                        className="w-4 h-4 text-[#D4A359]"
-                        aria-hidden="true"
-                      />
-                      <span>WhatsApp</span>
+                      <Navigation className="w-4 h-4" aria-hidden="true" />
+                      <span>Abrir en Google Maps</span>
                     </a>
-                  )}
-                </div>
-              </div>
 
-              <div className="lg:col-span-7 flex flex-col min-h-[340px] sm:min-h-[380px]">
-                <div className="px-5 py-3 bg-[#1E1E1E] border-b border-white/10 flex items-center justify-between gap-2 text-xs">
-                  <span className="text-white font-medium truncate">
-                    {venue.codigoUbicacion}
-                  </span>
-                  <span className="text-[#9CA3AF] shrink-0">Mapa interactivo</span>
+                    {cleanWhatsappDigits && (
+                      <a
+                        href={`https://wa.me/${cleanWhatsappDigits}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-white bg-[#242424] hover:bg-[#2E2E2E] border border-white/10 px-5 py-3 rounded-md transition-colors whitespace-nowrap"
+                      >
+                        <MessageCircle
+                          className="w-4 h-4 text-[#D4A359]"
+                          aria-hidden="true"
+                        />
+                        <span>WhatsApp</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
-                <div className="relative flex-1 w-full min-h-[300px] bg-[#121212]">
-                  <iframe
-                    title="Mapa de ubicación de Catrachos Bar en Jesús de Otoro, Intibucá"
-                    src={venue.googleMapsEmbedUrl}
-                    className="w-full h-full min-h-[300px] border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+
+                {/* Columna derecha: Mapa interactivo amplio */}
+                <div className="lg:col-span-7 flex flex-col rounded-lg overflow-hidden border border-white/10 bg-[#121212] min-h-[380px] lg:min-h-[540px]">
+                  <div className="px-5 py-3 bg-[#1A1A1A] border-b border-white/10 flex items-center justify-between gap-2 text-xs">
+                    <span className="inline-flex items-center gap-2 text-white font-medium truncate">
+                      <MapPin className="w-3.5 h-3.5 text-[#D4A359] shrink-0" aria-hidden="true" />
+                      <span className="truncate">{venue.codigoUbicacion}</span>
+                    </span>
+                    <span className="text-[#9CA3AF] shrink-0">Mapa interactivo</span>
+                  </div>
+                  <div className="relative flex-1 w-full min-h-[320px] bg-[#121212]">
+                    <iframe
+                      title="Mapa de ubicación de Catrachos Bar en Jesús de Otoro, Intibucá"
+                      src={venue.googleMapsEmbedUrl}
+                      className="w-full h-full min-h-[320px] border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
         )}
       </main>
 
