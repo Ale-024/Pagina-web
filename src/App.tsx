@@ -943,21 +943,44 @@ export default function App() {
           5. PIE DE PÁGINA
       ================================================================= */}
       <footer className="bg-[#121212] border-t border-white/10 py-10">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <div>
-            <span className="font-display font-bold text-lg text-white">
-              CATRACHOS <span className="text-[#D4A359]">BAR</span>
-            </span>
-            <p className="text-xs text-[#9CA3AF] mt-1">
-              {venue.direccion} · {venue.codigoUbicacion}
-            </p>
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+              <span className="font-display font-bold text-lg text-white">
+                CATRACHOS <span className="text-[#D4A359]">BAR</span>
+              </span>
+              <p className="text-xs text-[#9CA3AF] mt-1">
+                {venue.direccion} · {venue.codigoUbicacion}
+              </p>
+            </div>
+
+            <div className="text-xs text-[#9CA3AF] md:text-right">
+              <p>© 2026 Catrachos Bar. Todos los derechos reservados.</p>
+              <p className="mt-1">
+                Consumo responsable · Solo para mayores de 18 años.
+              </p>
+            </div>
           </div>
 
-          <div className="text-xs text-[#9CA3AF] md:text-right">
-            <p>© 2026 Catrachos Bar. Todos los derechos reservados.</p>
-            <p className="mt-1">
-              Consumo responsable · Solo para mayores de 18 años.
+          <div className="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#9CA3AF] text-center sm:text-left">
+            <p>
+              Página hecha por{' '}
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=jesusturcios202@gmail.com&su=Contacto%20-%20Catrachos%20Bar"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Contactar a Jesús Turcios por Gmail"
+                className="text-[#D4A359] hover:text-[#E0B470] font-medium underline underline-offset-4 transition-colors"
+              >
+                Jesús Turcios
+              </a>
             </p>
+            <a
+              href="mailto:jesusturcios202@gmail.com"
+              className="hover:text-white transition-colors"
+            >
+              jesusturcios202@gmail.com
+            </a>
           </div>
         </div>
       </footer>
